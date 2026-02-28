@@ -1,8 +1,7 @@
 #include <stdio.h>
 //function prototype
 void swapValue(int *a, int *b, int *c);
-void swapArray(int a[], int b[], int size); 
-//or void swapArray(int *a, int *b, int size); 
+void swapArray(int *a, int *b, int size);
 
 int main() {
     int a = 1, b = 2, c = 3;
@@ -27,11 +26,11 @@ void swapValue(int *a, int *b, int *c) {
     *c = temp;
 }
 
-void swapArray(int a[], int b[], int size) {
+void swapArray(int *a, int *b, int size) {
     for (int i = 0; i < size; i++) {
         int temp;
-        temp = a[i];
-        a[i] = b[i];
-        b[i] = temp;
+        temp = *(a + i);
+        *(a + i) = *(b + i);
+        *(b + i) = temp;
     }
 }
